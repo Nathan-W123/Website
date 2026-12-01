@@ -12,7 +12,7 @@ import { Shell } from './chrome';
  * that became a project links to its write-up on Projects (`project`, its id
  * there), which opens it.
  */
-type Role = { when?: string; role: string; at: string; what: string; project?: { name: string; id: string } };
+type Role = { when?: string; role: string; at: string; what: string; project?: string };
 
 const WORK: Role[] = [
   {
@@ -21,7 +21,7 @@ const WORK: Role[] = [
     at: 'UC Davis',
     what:
       "Developing a method that pins down molecular structures when lab data alone can't by combining rotational spectroscopy with quantum chemistry.",
-    project: { name: 'Quantize', id: 'quantize' },
+    project: 'quantize',
   },
   {
     when: 'Jun 2026 – Sep 2026',
@@ -63,11 +63,9 @@ export function Work() {
                 {w.project && (
                   <>
                     {' '}
-                    See the project,{' '}
-                    <a className="nw-xref" href={`/projects/#${w.project.id}`}>
-                      {w.project.name}
+                    <a className="nw-xref" href={`/projects/#${w.project}`}>
+                      See project
                     </a>
-                    .
                   </>
                 )}
               </p>
