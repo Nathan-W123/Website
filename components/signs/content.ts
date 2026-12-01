@@ -82,7 +82,7 @@ export type Card = { id: string; title: string; line: string; tag: string; stack
 /** Two or three words under a tile on the home page: what the thing is, nothing more. */
 const TAGS: Record<string, string> = {
   machina: 'Springback Predictor',
-  siege: 'Clash Royale engine',
+  siege: 'Clash Royale AI',
   gambit: 'Neural chess bot',
   ignis: 'Rocket propulsion engine',
   sparlab: 'Finite-element solver',

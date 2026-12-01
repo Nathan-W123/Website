@@ -8,9 +8,11 @@ import { Shell } from './chrome';
  * Taken from Nathan's resume (Downloads/NW.Resume.pdf, November 2026),
  * nothing added, and kept to a line or two without figures, as the reference
  * does; the current role first, then the rest by when they ended (the
- * reference's order). MESA's dates are from Nathan, not the resume.
+ * reference's order). MESA's dates are from Nathan, not the resume. A role
+ * that became a project links to its write-up on Projects (`project`, its id
+ * there), which opens it.
  */
-type Role = { when?: string; role: string; at: string; what: string };
+type Role = { when?: string; role: string; at: string; what: string; project?: { name: string; id: string } };
 
 const WORK: Role[] = [
   {
@@ -19,6 +21,7 @@ const WORK: Role[] = [
     at: 'UC Davis',
     what:
       "Developing a method that pins down molecular structures when lab data alone can't by combining rotational spectroscopy with quantum chemistry.",
+    project: { name: 'Quantize', id: 'quantize' },
   },
   {
     when: 'Jun 2026 – Sep 2026',
@@ -55,7 +58,19 @@ export function Work() {
               <h2 className="nw-role">
                 {w.role} · {w.at}
               </h2>
-              <p className="nw-what">{w.what}</p>
+              <p className="nw-what">
+                {w.what}
+                {w.project && (
+                  <>
+                    {' '}
+                    See the project,{' '}
+                    <a className="nw-xref" href={`/projects/#${w.project.id}`}>
+                      {w.project.name}
+                    </a>
+                    .
+                  </>
+                )}
+              </p>
             </li>
           ))}
         </ol>
