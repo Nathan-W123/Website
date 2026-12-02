@@ -4,7 +4,8 @@ import { Shell } from './chrome';
 
 /**
  * Work, after the reference's Work page: a line down the left with a dot at
- * each role, the dates, the role and where, and a few lines on what was done.
+ * each role, the dates, where and then the role (Nathan's order), and a few
+ * lines on what was done.
  * Taken from Nathan's resume (Downloads/NW.Resume.pdf, November 2026),
  * nothing added, and kept to a line or two without figures, as the reference
  * does; a role still to come first, then the current one, then the rest by
@@ -62,7 +63,7 @@ export function Work() {
             <li key={w.at}>
               {w.when && <p className="nw-when">{w.when}</p>}
               <h2 className="nw-role">
-                {w.role} · {w.at}
+                {w.at} · {w.role}
               </h2>
               {w.what && (
                 <p className="nw-what">
