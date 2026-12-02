@@ -7,14 +7,20 @@ import { Shell } from './chrome';
  * each role, the dates, the role and where, and a few lines on what was done.
  * Taken from Nathan's resume (Downloads/NW.Resume.pdf, November 2026),
  * nothing added, and kept to a line or two without figures, as the reference
- * does; the current role first, then the rest by when they ended (the
- * reference's order). MESA's dates are from Nathan, not the resume. A role
- * that became a project links to its write-up on Projects (`project`, its id
- * there), which opens it.
+ * does; a role still to come first, then the current one, then the rest by
+ * when they ended (the reference's order). MESA's dates are from Nathan, not
+ * the resume, and so is SpaceX (December 2026), which has no lines on what
+ * was done, since it has not started. A role that became a project links to
+ * its write-up on Projects (`project`, its id there), which opens it.
  */
-type Role = { when?: string; role: string; at: string; what: string; project?: string };
+type Role = { when?: string; role: string; at: string; what?: string; project?: string };
 
 const WORK: Role[] = [
+  {
+    when: 'Incoming · Spring 2027',
+    role: 'Starship Production Engineer Intern',
+    at: 'SpaceX',
+  },
   {
     when: 'Apr 2026 – Present',
     role: 'Quantum Mechanics Research',
@@ -58,17 +64,19 @@ export function Work() {
               <h2 className="nw-role">
                 {w.role} · {w.at}
               </h2>
-              <p className="nw-what">
-                {w.what}
-                {w.project && (
-                  <>
-                    {' '}
-                    <a className="nw-xref" href={`/projects/#${w.project}`}>
-                      See project
-                    </a>
-                  </>
-                )}
-              </p>
+              {w.what && (
+                <p className="nw-what">
+                  {w.what}
+                  {w.project && (
+                    <>
+                      {' '}
+                      <a className="nw-xref" href={`/projects/#${w.project}`}>
+                        See project
+                      </a>
+                    </>
+                  )}
+                </p>
+              )}
             </li>
           ))}
         </ol>
