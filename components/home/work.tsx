@@ -8,10 +8,12 @@ import { Shell } from './chrome';
  * lines on what was done.
  * Taken from Nathan's resume (Downloads/NW.Resume.pdf, November 2026),
  * nothing added, and kept to a line or two without figures, as the reference
- * does; a role still to come first, then the current one, then the rest by
- * when they ended (the reference's order). MESA's dates are from Nathan, not
- * the resume, and so is SpaceX (December 2026), which has no lines on what
- * was done, since it has not started. A role that became a project links to
+ * does; the roles still to come first (the later start on top), then the
+ * current one, then the rest by when they ended (the reference's order).
+ * MESA's dates are from Nathan, not the resume, and so are the two incoming
+ * roles (December 2026): SpaceX, with no lines yet, and the Stuchebrukhov
+ * group, its line from what Nathan said he will do there and the group's page
+ * (chemistry.ucdavis.edu/node/701). A role that became a project links to
  * its write-up on Projects (`project`, its id there), which opens it.
  */
 type Role = { when?: string; role: string; at: string; what?: string; project?: string };
@@ -21,6 +23,13 @@ const WORK: Role[] = [
     when: 'Incoming · Spring 2027',
     role: 'Starbase Supercompute Engineer Intern',
     at: 'SpaceX',
+  },
+  {
+    when: 'Incoming · Winter 2027',
+    role: 'Theoretical Biophysics Research',
+    at: 'UC Davis Stuchebrukhov Group',
+    what:
+      'Will explore applications of quantum mechanics and molecular dynamics to biological systems, in a group working out, atom by atom, how cells make energy.',
   },
   {
     when: 'Apr 2026 – Present',
