@@ -21,7 +21,7 @@ type Role = { when?: string; role: string; at: string; what?: string; project?: 
 const WORK: Role[] = [
   {
     when: 'Incoming · Spring 2027',
-    role: 'Starbase Supercompute Engineer Intern',
+    role: 'Supercompute Engineer Intern',
     at: 'SpaceX',
   },
   {
