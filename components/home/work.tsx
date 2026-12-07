@@ -27,12 +27,12 @@ const WORK: Role[] = [
   {
     when: 'Incoming · Winter 2027',
     role: 'Theoretical Biophysics Research',
-    at: 'UC Davis Stuchebrukhov Group',
+    at: 'Stuchebrukhov Group (UCD)',
   },
   {
     when: 'Apr 2026 – Present',
     role: 'Applied Quantum Mechanics Research',
-    at: 'UC Davis Crabtree Group',
+    at: 'Crabtree Group (UCD)',
     what:
       "Developing a method that pins down molecular structures when lab data alone can't by combining rotational spectroscopy with quantum chemistry.",
     project: 'quantize',
