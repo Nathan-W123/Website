@@ -11,7 +11,8 @@ import { Shell } from './chrome';
  * does; a role still to come first, then the current one, then the rest by
  * when they ended (the reference's order). MESA's dates are from Nathan, not
  * the resume, and so are SpaceX (incoming), the Stuchebrukhov group (since
- * December 2026) and the Crabtree group's end (November 2026). SpaceX has no
+ * December 2026), the Crabtree group's end (November 2026) and the Sewer
+ * District's start (May 2025, not the resume's Oct 2023). SpaceX has no
  * lines yet; the Stuchebrukhov group's line is Nathan's own. A role that
  * became a project links to its write-up on Projects (`project`, its id
  * there), which opens it.
@@ -46,7 +47,7 @@ const WORK: Role[] = [
       'Ran time studies and root-cause analysis to find the top loss drivers on a production line, and implemented long-term fixes.',
   },
   {
-    when: 'Oct 2023 – Jun 2026',
+    when: 'May 2025 – Jun 2026',
     role: 'Software Engineering Intern',
     at: 'Sacramento Area Sewer District',
     what:
