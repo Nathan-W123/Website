@@ -562,6 +562,9 @@ html:has(.nw) {
   letter-spacing: 0;
   text-transform: none;
   color: var(--ink);
+  /* a long title that wraps takes a word or two down with it, rather than
+     leaving one alone on its second line */
+  text-wrap: pretty;
 }
 .nw-what { margin: 12px 0 0; }
 
