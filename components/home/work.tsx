@@ -8,13 +8,12 @@ import { Shell } from './chrome';
  * lines on what was done.
  * Taken from Nathan's resume (Downloads/NW.Resume.pdf, November 2026),
  * nothing added, and kept to a line or two without figures, as the reference
- * does; the roles still to come first (the later start on top), then the
- * current one, then the rest by when they ended (the reference's order).
- * MESA's dates are from Nathan, not the resume, and so are the two incoming
- * roles (December 2026), SpaceX and the Stuchebrukhov group, which have no
- * lines yet: Nathan took the one written for the group out until he has
- * started. A role that became a project links to
- * its write-up on Projects (`project`, its id there), which opens it.
+ * does; a role still to come first, then the current one, then the rest by
+ * when they ended (the reference's order). MESA's dates are from Nathan, not
+ * the resume, and so are SpaceX (incoming), the Stuchebrukhov group (since
+ * December 2026) and the Crabtree group's end (November 2026). SpaceX and the
+ * Stuchebrukhov group have no lines yet. A role that became a project links
+ * to its write-up on Projects (`project`, its id there), which opens it.
  */
 type Role = { when?: string; role: string; at: string; what?: string; project?: string };
 
@@ -25,16 +24,16 @@ const WORK: Role[] = [
     at: 'SpaceX',
   },
   {
-    when: 'Incoming · Winter 2027',
+    when: 'Dec 2026 – Present',
     role: 'Theoretical Biophysics Research',
     at: 'Stuchebrukhov Group (UCD)',
   },
   {
-    when: 'Apr 2026 – Present',
+    when: 'Apr 2026 – Nov 2026',
     role: 'Applied Quantum Mechanics Research',
     at: 'Crabtree Group (UCD)',
     what:
-      "Developing a method that pins down molecular structures when lab data alone can't by combining rotational spectroscopy with quantum chemistry.",
+      "Developed a method that pins down molecular structures when lab data alone can't by combining rotational spectroscopy with quantum chemistry.",
     project: 'quantize',
   },
   {
