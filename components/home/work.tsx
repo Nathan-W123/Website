@@ -26,7 +26,7 @@ const WORK: Role[] = [
   },
   {
     when: 'Dec 2026 – Present',
-    role: 'Applied Machine Learning and Theoretical Physics Research',
+    role: 'Machine Learning and Biophysics Research',
     at: 'Stuchebrukhov Group (UCD)',
     what: 'Exploring the application of neural networks and theoretical physics to model biological cellular energy production processes.',
   },
