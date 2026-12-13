@@ -12,6 +12,7 @@ export const ABOUT = {
     "Hi, I'm Nathan. I study civil engineering and chemistry at UC Davis, where I do quantum research.",
     'I also run an art business, painting custom shoes for people and organizations.',
     'Before transferring, I placed in the top 1% in the nation on the 2025 organic chemistry ACS exam.',
+    "This spring, I'll be interning at SpaceX on the supercompute team at Starbase, Texas.",
     'I like building fast, and working at the frontier.',
   ],
 
