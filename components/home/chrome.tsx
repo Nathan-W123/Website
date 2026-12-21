@@ -107,6 +107,34 @@ export function Loop({ src, className, position = '50% 50%' }: { src: string; cl
   );
 }
 
+/**
+ * How many people have visited the site, all pages together, under the
+ * send-off: GoatCounter's count (app/layout.tsx, nward.goatcounter.com), read
+ * from the public total it serves once "allow using the visitor counter" is
+ * ticked in its settings; it refreshes every few hours. Nothing shows until
+ * the number arrives, or if it never does (switched off, or a blocker).
+ */
+function Viewers() {
+  const [count, setCount] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    // asked of GoatCounter each time (it answers from its own cache), so a
+    // refusal kept from before the setting was ticked does not hide it
+    fetch('https://nward.goatcounter.com/counter/TOTAL.json', { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { count?: string } | null) => {
+        // it groups the digits its own way ("1 234" or "1,234"): set with commas
+        const n = Number(String(d?.count ?? '').replace(/\D/g, ''));
+        if (live && n > 0) setCount(n.toLocaleString('en-US'));
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+  return count ? <p className="nw-viewers">Viewers: {count}</p> : null;
+}
+
 /** which banner a page wears, if any: none on Home (its ribbon is beside the words) or on Chess, which is all about the board */
 export function Shell({ page, banner = false, sendoff = false, children }: { page: Page; banner?: Banner | false; sendoff?: boolean; children: ReactNode }) {
   return (
@@ -136,6 +164,7 @@ export function Shell({ page, banner = false, sendoff = false, children }: { pag
           <footer className="nw-sendoff">
             <SendOff />
             <p>In search of greatness</p>
+            <Viewers />
           </footer>
         )}
       </main>

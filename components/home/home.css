@@ -464,6 +464,13 @@ html:has(.nw) {
   letter-spacing: 0.02em;
   color: var(--muted);
 }
+/* the visit count under the line: smaller, its figures all one width */
+.nw-sendoff .nw-viewers {
+  margin-top: 6px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
 .nw main:has(> .nw-sendoff) { padding-bottom: 28px; }
 
 /* ---- work and art, each a page of its own ---- */
