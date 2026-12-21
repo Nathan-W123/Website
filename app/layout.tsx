@@ -99,6 +99,11 @@ export default function RootLayout({
     <html lang="en" className={garamond.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
+        {/* visitor counts, read at nward.goatcounter.com: one count per page
+            loaded (every link here loads a page), no cookies, nothing on
+            localhost; a browser visiting /#toggle-goatcounter stops counting
+            itself */}
+        <script data-goatcounter="https://nward.goatcounter.com/count" async src="https://gc.zgo.at/count.js" />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
