@@ -27,7 +27,7 @@ const WORK: Role[] = [
   },
   {
     when: 'Dec 2026 – Present',
-    role: 'Machine Learning and Biophysics Research',
+    role: 'Applied Machine Learning and Theoretical Physics Research',
     at: 'Stuchebrukhov Group (UCD)',
     what: 'Exploring the application of neural networks and theoretical physics to model biological cellular energy production processes.',
   },
@@ -44,7 +44,7 @@ const WORK: Role[] = [
     role: 'Industrial Engineer Intern',
     at: 'Pacific Coast Producers',
     what:
-      'Ran time studies and root-cause analysis to find the top loss drivers on a production line, and implemented long-term fixes.',
+      'Applied process analysis and PLC controls to line redesign for downtime reduction.',
   },
   {
     when: 'May 2025 – Jun 2026',
