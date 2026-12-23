@@ -48,7 +48,7 @@ const WORK: Role[] = [
   },
   {
     when: 'May 2025 – Jun 2026',
-    role: 'Software Engineering Intern',
+    role: 'Data Engineer Intern',
     at: 'Sacramento Area Sewer District',
     what:
       "Developed internal tools for the district's infrastructure, streamlining project efficiency and performance.",
