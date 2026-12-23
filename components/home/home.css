@@ -574,6 +574,16 @@ html:has(.nw) {
   text-wrap: pretty;
 }
 .nw-what { margin: 12px 0 0; }
+/* a paper from the role, cited under what was done: smaller, the authors
+   and where it stands quiet, the title and Nathan's name in ink */
+.nw-paper {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.nw-paper strong { font-weight: 600; color: var(--ink); }
+.nw-paper-title { color: var(--ink); }
 
 /* ---- projects: an index. Each group's name, a dot before it, with its
    projects under it, set in from the dot to line up with the name; one line

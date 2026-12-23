@@ -1,5 +1,6 @@
 'use client';
 
+import { Fragment } from 'react';
 import { Shell } from './chrome';
 
 /**
@@ -13,11 +14,18 @@ import { Shell } from './chrome';
  * the resume, and so are SpaceX (incoming), the Stuchebrukhov group (since
  * December 2026), the Crabtree group's end (November 2026) and the Sewer
  * District's start (May 2025, not the resume's Oct 2023). SpaceX has no
- * lines yet; the Stuchebrukhov group's line is Nathan's own. A role that
- * became a project links to its write-up on Projects (`project`, its id
+ * lines yet; the Stuchebrukhov group's line is Nathan's own, and so is its
+ * paper, authors in his order (December 2026, not yet published). A role
+ * that became a project links to its write-up on Projects (`project`, its id
  * there), which opens it.
  */
-type Role = { when?: string; role: string; at: string; what?: string; project?: string };
+/** a paper that came of a role, cited as chemists do (ACS): the authors in
+ *  order, then the title and where it stands */
+type Paper = { authors: string[]; title: string; status: string };
+type Role = { when?: string; role: string; at: string; what?: string; project?: string; paper?: Paper };
+
+/** Nathan, as a paper names him: set in bold among its authors */
+const ME = 'Ward, N.';
 
 const WORK: Role[] = [
   {
@@ -30,6 +38,11 @@ const WORK: Role[] = [
     role: 'Applied Machine Learning and Theoretical Physics Research',
     at: 'Stuchebrukhov Group (UCD)',
     what: 'Exploring the application of neural networks and theoretical physics to model biological cellular energy production processes.',
+    paper: {
+      authors: ['Wang, P.', 'Lee, J.', 'Anreddy, K.', 'Leontyev, I.', ME, 'Stuchebrukhov, A.'],
+      title: 'Neural Network Model Reveals Missing Hydration Sites in Low-Resolution Cryo-EM Structures of Respiratory Complex I',
+      status: 'Under review, 2026',
+    },
   },
   {
     when: 'Apr 2026 – Nov 2026',
@@ -85,6 +98,17 @@ export function Work() {
                       </a>
                     </>
                   )}
+                </p>
+              )}
+              {w.paper && (
+                <p className="nw-paper">
+                  {w.paper.authors.map((a, i) => (
+                    <Fragment key={a}>
+                      {i > 0 && '; '}
+                      {a === ME ? <strong>{a}</strong> : a}
+                    </Fragment>
+                  ))}{' '}
+                  <span className="nw-paper-title">{w.paper.title}.</span> {w.paper.status}.
                 </p>
               )}
             </li>
