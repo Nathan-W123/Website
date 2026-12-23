@@ -36,7 +36,7 @@ const WORK: Role[] = [
     role: 'Applied Quantum Mechanics Research',
     at: 'Crabtree Group (UCD)',
     what:
-      "Developed a method that pins down molecular structures when lab data alone can't by combining rotational spectroscopy with quantum chemistry.",
+      'Developed a method to find optimized molecular structures for sparse experimental datasets by combining spectroscopy with quantum mechanics through a joint objective minimization.',
     project: 'quantize',
   },
   {
