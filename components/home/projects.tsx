@@ -15,7 +15,8 @@ import { VIDEOS } from './videos';
 /**
  * Projects, laid out like Work: a line down the left with a dot at each
  * section (ML / AI, simulations, numerical modeling, civil), and under each,
- * one line per project. A project opens into its write-up (the one its old
+ * one line per project; a section folds up under its name (Group). A
+ * project opens into its write-up (the one its old
  * project page had), with picture chips where its pictures fit the words
  * (project-pictures.ts), the way the About's chips do; a picture in a fan
  * opens large when clicked.
@@ -357,6 +358,57 @@ function Project({ c }: { c: Card }) {
   );
 }
 
+/**
+ * A section, which folds up under its name (the name is the button, its
+ * chevron turning) and opens again; open to begin with, so the page shows
+ * everything until someone folds it. Folded, its projects stay as they were
+ * (a write-up left open is open again with it), out of the way of the keys;
+ * a link to one of them (another write-up's, or its id after #) opens it first.
+ */
+function Group({ label, ids }: { label: string; ids: string[] }) {
+  const reduce = useReducedMotion();
+  const [open, setOpen] = useState(true);
+  const [settled, setSettled] = useState(true);
+  const id = useId();
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      if (ids.includes((e as CustomEvent<string>).detail)) setOpen(true);
+    };
+    window.addEventListener(OPEN_PROJECT, onOpen);
+    return () => window.removeEventListener(OPEN_PROJECT, onOpen);
+  }, [ids]);
+  return (
+    <li className={`nw-group${open ? '' : ' is-folded'}`}>
+      <h2 className="nw-group-name">
+        <button type="button" className="nw-group-toggle" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
+          {label}
+          <span className="nw-group-sign" aria-hidden="true" />
+        </button>
+      </h2>
+      <motion.div
+        id={id}
+        // clipped while it moves; once open, a chip's fan may reach out past it
+        className={`nw-group-body${settled ? ' is-settled' : ''}`}
+        initial={false}
+        animate={open ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
+        onAnimationStart={() => setSettled(false)}
+        onAnimationComplete={() => setSettled(open)}
+        transition={{ duration: reduce ? 0.01 : 0.32, ease: [0.22, 1, 0.3, 1] }}
+        inert={!open}
+      >
+        <ul className="nw-projs">
+          {ids
+            .map((p) => BY_ID.get(p))
+            .filter((c): c is Card => !!c)
+            .map((c) => (
+              <Project key={c.id} c={c} />
+            ))}
+        </ul>
+      </motion.div>
+    </li>
+  );
+}
+
 export function Projects() {
   return (
     <Shell page="projects" banner="wave" sendoff>
@@ -365,17 +417,7 @@ export function Projects() {
         <p className="nw-lede">Cool stuff I&apos;ve built.</p>
         <ul className="nw-groups">
           {SECTIONS.map((s) => (
-            <li key={s.label} className="nw-group">
-              <h2 className="nw-group-name">{s.label}</h2>
-              <ul className="nw-projs">
-                {s.ids
-                  .map((id) => BY_ID.get(id))
-                  .filter((c): c is Card => !!c)
-                  .map((c) => (
-                    <Project key={c.id} c={c} />
-                  ))}
-              </ul>
-            </li>
+            <Group key={s.label} label={s.label} ids={s.ids} />
           ))}
         </ul>
       </section>
