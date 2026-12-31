@@ -20,10 +20,12 @@ export const PLACES: Record<string, Place[]> = {
     { after: 'both masked for legality', shots: [1, 2] },
     { after: 'the five most common deck archetypes', shots: [3] },
   ],
+  // the pictures are all of the first version (the 6x128 net on human games):
+  // its policy's choices, its training log, and it playing itself with alpha-beta
   gambit: [
-    { after: 'a distribution over 4,672 moves', shots: [2, 3] },
-    { after: "plays the human's move 48.2% of the time", shots: [1] },
-    { after: 'scores each with the value head', shots: [0] },
+    { after: '2400+ rated bullet games', shots: [2, 3] },
+    { after: "played the human's move 48.2% of the time", shots: [1] },
+    { after: "the first version's alpha-beta", shots: [0] },
   ],
   aero: [
     { after: 'build a wind tunnel simulator', shots: [0, 2] },
