@@ -589,13 +589,17 @@ html:has(.nw) {
    projects under it, set in from the dot to line up with the name; one line
    per project, which opens into its write-up. No line down the side: on
    Work that is time, and here it read as a timeline ---- */
+/* the sections start folded: their names a short list, close together; an
+   open one keeps the old room under it (its list's padding, which folds
+   away with it) */
 .nw-groups {
   list-style: none;
   margin: 40px 0 0;
   padding: 0;
   display: grid;
-  gap: 36px;
+  gap: 18px;
 }
+.nw-group-body > .nw-projs { padding-bottom: 18px; }
 /* in the small capitals of the site's section labels (.nw-section h2), a
    size up from them */
 .nw-section .nw-group-name {

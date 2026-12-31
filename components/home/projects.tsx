@@ -359,18 +359,20 @@ function Project({ c }: { c: Card }) {
 }
 
 /**
- * A section, which folds up under its name (the name is the button, its
- * chevron turning) and opens again; open to begin with, so the page shows
- * everything until someone folds it. Folded, its projects stay as they were
- * (a write-up left open is open again with it), out of the way of the keys;
- * a link to one of them (another write-up's, or its id after #) opens it first.
+ * A section, folded up under its name to begin with (Nathan's call), so the
+ * page opens as a short list of its sections; the name is the button, its
+ * chevron turning as the section opens. Folded, its projects stay as they
+ * were (a write-up left open is open again with it), out of the way of the
+ * keys; a link to one of them (another write-up's, or its id after # in the
+ * address, as Work's "See project" sends) opens the section first.
  */
 function Group({ label, ids }: { label: string; ids: string[] }) {
   const reduce = useReducedMotion();
-  const [open, setOpen] = useState(true);
-  const [settled, setSettled] = useState(true);
+  const [open, setOpen] = useState(false);
+  const [settled, setSettled] = useState(false);
   const id = useId();
   useEffect(() => {
+    if (ids.includes(window.location.hash.slice(1))) setOpen(true);
     const onOpen = (e: Event) => {
       if (ids.includes((e as CustomEvent<string>).detail)) setOpen(true);
     };
