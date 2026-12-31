@@ -11,14 +11,15 @@ import './board.css';
 
 /**
  * The easter egg: Gambit's project page opens on a live board instead of a
- * picture, and it is the real bot — the same network and the same search it
- * plays Lichess with, ported move for move and running in the visitor's
- * browser. Nothing is sent anywhere.
+ * picture, and it is the real bot — the network from the Gambit repo's
+ * strongest setup (the 6x96 squeeze-excitation net, int8, exports/web) and
+ * its policy-guided alpha-beta search, ported move for move and running in
+ * the visitor's browser. Nothing is sent anywhere.
  *
- * On Lichess the bot reaches depth 3 in ~600 ms of native CPU. Single-threaded
- * WebAssembly needs 1.3-2.0 s for that depth on a laptop (measured), so here it
- * gets 2.8 s: the same depth as the real bot on a decent machine, and on a
- * slower one it still answers in time, a ply shallower.
+ * It gets 2.8 s a move. Single-threaded WebAssembly evaluates a position in
+ * ~3 ms with this net, so on a laptop that budget reaches depth 4 (measured:
+ * 600-640 evaluations; the 6x128 net before it reached depth 3), and on a
+ * slower machine it still answers in time, a ply shallower.
  */
 const THINK_MS = 2800;
 
@@ -81,7 +82,7 @@ export function GambitBoard() {
     wasBig.current = big;
   }, [big]);
 
-  // The network (an 8 MB model and a 15 MB runtime) is fetched once someone
+  // The network (a 2 MB model and a 15 MB runtime) is fetched once someone
   // starts to play, not when the page opens: it begins the moment a piece is
   // picked up, so it downloads while the first move is chosen, and a visitor
   // who only looks at the board downloads none of it.

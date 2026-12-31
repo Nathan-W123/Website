@@ -5,9 +5,9 @@ import { Shell } from './chrome';
 
 /**
  * Chess, after the reference's game page: a title, a line or two on what this
- * is and how to play, and the game. The game is Gambit, Nathan's bot, the
- * same network and search it plays Lichess with, running in the visitor's
- * browser (components/signs/gambit). The board only exists in the browser, so
+ * is and how to play, and the game. The game is Gambit, Nathan's bot: the
+ * network from its repo's strongest setup and its alpha-beta search, running
+ * in the visitor's browser (components/signs/gambit). The board only exists in the browser, so
  * the page shows a faint board in its place until it is ready.
  */
 const GambitBoard = dynamic(() => import('@/components/signs/gambit/board').then((m) => m.GambitBoard), {

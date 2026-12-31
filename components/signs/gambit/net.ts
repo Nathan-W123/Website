@@ -3,7 +3,7 @@
 /**
  * Gambit's network in the visitor's browser: onnxruntime-web on WebAssembly,
  * loaded only when someone starts to play on the board (board.tsx). Both files come off this
- * site — the runtime (~15 MB) and the weights (~8 MB) — fetched here so one
+ * site — the runtime (~15 MB) and the weights (~2 MB, int8) — fetched here so one
  * progress figure covers the whole wait, and handed to the runtime directly.
  */
 import { INPUT_PLANES, type Evaluate } from './engine';
