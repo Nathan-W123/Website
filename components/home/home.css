@@ -589,17 +589,13 @@ html:has(.nw) {
    projects under it, set in from the dot to line up with the name; one line
    per project, which opens into its write-up. No line down the side: on
    Work that is time, and here it read as a timeline ---- */
-/* the sections start folded: their names a short list, close together; an
-   open one keeps the old room under it (its list's padding, which folds
-   away with it) */
 .nw-groups {
   list-style: none;
   margin: 40px 0 0;
   padding: 0;
   display: grid;
-  gap: 18px;
+  gap: 36px;
 }
-.nw-group-body > .nw-projs { padding-bottom: 18px; }
 /* in the small capitals of the site's section labels (.nw-section h2), a
    size up from them */
 .nw-section .nw-group-name {
@@ -616,37 +612,6 @@ html:has(.nw) {
   background: var(--ink);
   vertical-align: 0.2em;
 }
-/* the name folds its section up: the whole name is the button, a chevron
-   after it pointing down while open and across once folded; its reach a
-   little taller than the words, for a thumb, without moving them */
-.nw-group-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin: -6px 0;
-  padding: 6px 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-.nw-group-toggle:hover { color: var(--ink); }
-.nw-group-toggle:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
-.nw-group-sign {
-  width: 6px;
-  height: 6px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: translateY(-2px) rotate(45deg);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.3, 1);
-}
-.nw-group.is-folded .nw-group-sign { transform: rotate(-45deg); }
-/* clipped while it folds and opens; once open, a chip's fan may reach out past it */
-.nw-group-body { overflow: hidden; }
-.nw-group-body.is-settled { overflow: visible; }
 .nw-projs { list-style: none; margin: 0; padding: 0; }
 .nw-group .nw-projs { padding-left: 19px; }
 .nw-proj + .nw-proj { border-top: 1px solid var(--rule); }
@@ -805,6 +770,5 @@ html:has(.nw) {
 
 @media (prefers-reduced-motion: reduce) {
   .nw-find a,
-  .nw-art-open,
-  .nw-group-sign { transition: none; }
+  .nw-art-open { transition: none; }
 }
