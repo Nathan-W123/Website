@@ -25,10 +25,9 @@ export const STUDIES: Record<string, Study> = {
     "page": {
       "body": [
         "I trained a neural network to play chess. It's so good that I can't beat it.",
-        "The first version studied 5M positions from 2400+ rated bullet games and played the human's move 48.2% of the time. But it judged who was winning from game results, and a result says who blundered later, not who stands better now.",
-        "So I decided to train it on Stockfish's judgment instead, both its choice of move and its evaluation:",
+        "Gambit learns from Stockfish, on 23.5M positions from Lichess's evaluation database:",
         "$$policy-value-loss$$",
-        "The first term pulls the net's move probabilities p toward π, a softmax over Stockfish's scored moves, and the second pulls its value v toward z, Stockfish's evaluation turned into an expected score. The net is a 6x96 residual network with squeeze-excitation, trained on 23.5M positions from Lichess's Stockfish evaluations, and a Monte Carlo tree search replaced the first version's alpha-beta.",
+        "The first term pulls the net's move probabilities p toward π, Stockfish's preference among its top moves, and the second pulls its value v toward z, Stockfish's evaluation turned into an expected score. The net is a 6x96 residual network with squeeze-excitation, and a Monte Carlo tree search picks its moves.",
         "Against Stockfish 16 limited to 2400 Elo, at 600 ms a move on one core, it won 53 games, lost 24 and drew 27: about 100 Elo stronger, on Stockfish's own scale."
       ],
       "choices": [
